@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groq models and prices</title>
+<style>
+:root{--bg:#fafaf9;--card:#fff;--ink:#1c1917;--mute:#78716c;--line:#e7e5e4;--acc:#c2410c;--ok:#15803d;--warn:#b45309;--warnbg:#fef3c7}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1917;--card:#292524;--ink:#fafaf9;--mute:#a8a29e;--line:#44403c;--acc:#fb923c;--ok:#4ade80;--warn:#fbbf24;--warnbg:#422006}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:17px;margin:36px 0 12px}
+.sub{color:var(--mute);margin:0 0 24px}.sub a{color:var(--acc)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:140px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mute);font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+input,button{font:inherit;color:inherit}
+input[type=search],input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+input[type=search]{flex:1;min-width:200px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tablewrap{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);cursor:pointer;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}tr:last-child td{border-bottom:0}
+code{font:13px ui-monospace,Consolas,monospace}
+.tag{font-size:12px;border-radius:6px;padding:2px 8px;border:1px solid var(--line);color:var(--mute)}
+.tag.prod{color:var(--ok);border-color:var(--ok)}.tag.no{color:var(--warn);background:var(--warnbg);border-color:var(--warn)}
+.mute{color:var(--mute)}.best{color:var(--ok);font-weight:600}
+.calc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;gap:16px;flex-wrap:wrap;align-items:end}
+.calc label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:15px}.card p{margin:0;color:var(--mute);font-size:14px}
+footer{margin-top:32px;color:var(--mute);font-size:13px}
+</style></head><body><main>
+<h1>Groq models and prices</h1>
+<p class="sub">Read from Groq's own docs: <a id="src" target="_blank" rel="noopener"></a> on <b id="date"></b>. Prices are USD per 1M tokens.</p>
+<div class="stats" id="stats"></div>
+
+<div class="bar"><input type="search" id="q" placeholder="Filter by model ID…">
+<button class="chip" data-f="all" aria-pressed="true">All</button>
+<button class="chip" data-f="production" aria-pressed="false">Production</button>
+<button class="chip" data-f="preview" aria-pressed="false">Preview</button>
+<button class="chip" data-f="priced" aria-pressed="false">Has public price</button></div>
+<div class="tablewrap"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div>
+
+<h2>Cost estimate</h2>
+<div class="calc"><label>Input tokens per call<input type="number" id="tin" value="1000" min="0"></label>
+<label>Output tokens per call<input type="number" id="tout" value="500" min="0"></label>
+<label>Pass rate (share of calls that succeed)<input type="number" id="pass" value="100" min="1" max="100"></label>
+<div class="mute" id="calcnote">Cost per successful task = price per call ÷ pass rate. The cheapest column is highlighted.</div></div>
+
+<h2>Two things this source cannot verify</h2>
+<div class="cards" id="cards"></div>
+<footer>Page fingerprint <code id="sha"></code>. Regenerate with <code>python 07_model_prices/read_prices.py</code>.</footer>
+</main>
+<script>
+const D = {"source_url": "https://console.groq.com/docs/models", "date_read": "2026-12-07", "page_sha256": "8de327831cae", "models": [{"model_id": "llama-3.1-8b-instant", "status": "production", "price": "contact sales", "rate_limit": null, "context": "131,072", "max_completion": "131,072", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": false}, {"model_id": "llama-3.3-70b-versatile", "status": "production", "price": "contact sales", "rate_limit": null, "context": "131,072", "max_completion": "32,768", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": false}, {"model_id": "openai/gpt-oss-120b", "status": "production", "price": {"input_per_1M_usd": 0.33, "output_per_1M_usd": 0.71}, "rate_limit": "250K TPM 1K RPM", "context": "131,072", "max_completion": "65,536", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "openai/gpt-oss-20b", "status": "production", "price": {"input_per_1M_usd": 0.17, "output_per_1M_usd": 0.36}, "rate_limit": "250K TPM 1K RPM", "context": "131,072", "max_completion": "65,536", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "whisper-large-v3", "status": "production", "price": {"usd_per_hour": 0.111}, "rate_limit": "200K ASH 300 RPM", "context": "-", "max_completion": "-", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "whisper-large-v3-turbo", "status": "production", "price": {"usd_per_hour": 0.04}, "rate_limit": "400K ASH 400 RPM", "context": "-", "max_completion": "-", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "canopylabs/orpheus-arabic-saudi", "status": "preview", "price": {"usd_per_1M_characters": 40.0}, "rate_limit": "50K TPM 250 RPM", "context": "4,000", "max_completion": "50,000", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "canopylabs/orpheus-v1-english", "status": "preview", "price": {"usd_per_1M_characters": 22.0}, "rate_limit": "50K TPM 250 RPM", "context": "4,000", "max_completion": "50,000", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "meta-llama/llama-prompt-guard-2-22m", "status": "preview", "price": {"input_per_1M_usd": 0.03, "output_per_1M_usd": 0.03}, "rate_limit": "30K TPM 100 RPM", "context": "512", "max_completion": "512", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "meta-llama/llama-prompt-guard-2-86m", "status": "preview", "price": {"input_per_1M_usd": 0.04, "output_per_1M_usd": 0.04}, "rate_limit": "30K TPM 100 RPM", "context": "512", "max_completion": "512", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "meta-models/muse-spark-open", "status": "preview", "price": "contact sales", "rate_limit": null, "context": "131,072", "max_completion": "131,072", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": false}, {"model_id": "minimaxai/minimax-m2.7", "status": "preview", "price": "contact sales", "rate_limit": null, "context": "196,608", "max_completion": "131,072", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": false}, {"model_id": "openai/gpt-oss-safeguard-20b", "status": "preview", "price": {"input_per_1M_usd": 0.17, "output_per_1M_usd": 0.36}, "rate_limit": "150K TPM 1K RPM", "context": "131,072", "max_completion": "65,536", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}, {"model_id": "qwen/qwen3.8-27b", "status": "preview", "price": {"input_per_1M_usd": 0.8, "output_per_1M_usd": 4.0}, "rate_limit": "250K TPM 1K RPM", "context": "131,072", "max_completion": "16,384", "date_read": "2026-12-07", "source_url": "https://console.groq.com/docs/models", "served_to_my_account": true}], "served_but_not_in_docs": ["allam-2-7b"]};
+const $ = id => document.getElementById(id);
+const rows = D.models.map(r => ({...r, ctx: r.context,
+  inp: r.price.input_per_1M_usd ?? null, out: r.price.output_per_1M_usd ?? null,
+  other: typeof r.price === 'string' ? 'Contact sales' : (r.price.input_per_1M_usd == null ? Object.entries(r.price).map(([k,v]) => '$'+v+' '+k.replace('usd_per_','per ').replace(/_/g,' ')).join('') : null)}));
+$('src').textContent = D.source_url; $('src').href = D.source_url; $('date').textContent = D.date_read; $('sha').textContent = D.page_sha256;
+
+const priced = rows.filter(r => r.inp != null).length;
+const notServed = rows.filter(r => r.served_to_my_account === false);
+[['Models listed', rows.length], ['Production', rows.filter(r=>r.status==='production').length],
+ ['With per-token price', priced], ['Listed but not on my account', notServed.length]]
+ .forEach(([l,v]) => $('stats').insertAdjacentHTML('beforeend', `<div class="stat"><b>${v}</b><span>${l}</span></div>`));
+
+const cols = [['model_id','Model'],['status','Status'],['inp','Input $/1M'],['out','Output $/1M'],['ctx','Context'],['cost','Est. $ / successful task'],['acct','My account']];
+let sortKey = 'status', sortDir = 1, filter = 'all';
+const num = s => s === '-' ? 0 : +String(s).replace(/,/g,'');
+const fmt = n => n == null ? '<span class="mute">—</span>' : '$' + (n < 0.01 ? n.toFixed(6) : n.toFixed(n < 1 ? 3 : 2));
+
+function cost(r){ const p = Math.max(1,+$('pass').value||100)/100;
+  return r.inp == null ? null : (r.inp*(+$('tin').value||0) + r.out*(+$('tout').value||0))/1e6/p; }
+
+function render(){
+  $('head').innerHTML = cols.map(([k,l]) => `<th class="${['inp','out','ctx','cost'].includes(k)?'num':''}" data-k="${k}">${l}${sortKey===k?(sortDir>0?' ▲':' ▼'):''}</th>`).join('');
+  const q = $('q').value.toLowerCase();
+  let list = rows.filter(r => r.model_id.toLowerCase().includes(q) &&
+    (filter==='all' || filter===r.status || (filter==='priced' && r.inp!=null)));
+  list.forEach(r => r.cost = cost(r));
+  const val = r => sortKey==='status' ? (r.status==='production'?0:1) : sortKey==='ctx' ? num(r.ctx) : sortKey==='acct' ? String(r.served_to_my_account) : r[sortKey];
+  list.sort((a,b) => { const x=val(a), y=val(b); if(x==null) return 1; if(y==null) return -1; return (x>y?1:x<y?-1:0)*sortDir; });
+  const best = Math.min(...list.filter(r=>r.cost!=null).map(r=>r.cost));
+  $('body').innerHTML = list.map(r => `<tr>
+    <td><code>${r.model_id}</code></td>
+    <td><span class="tag ${r.status==='production'?'prod':''}">${r.status}</span></td>
+    <td class="num">${r.inp!=null?fmt(r.inp):`<span class="mute">${r.other}</span>`}</td>
+    <td class="num">${fmt(r.out)}</td><td class="num">${r.ctx}</td>
+    <td class="num ${r.cost===best?'best':''}">${fmt(r.cost)}</td>
+    <td>${r.served_to_my_account===false?'<span class="tag no">not served</span>':r.served_to_my_account?'<span class="tag prod">available</span>':'<span class="mute">unchecked</span>'}</td></tr>`).join('')
+    || '<tr><td colspan="7" class="mute">No models match.</td></tr>';
+}
+$('head').onclick = e => { const k = e.target.closest('th')?.dataset.k; if(!k) return; sortDir = sortKey===k ? -sortDir : 1; sortKey = k; render(); };
+$('q').oninput = render; ['tin','tout','pass'].forEach(i => $(i).oninput = render);
+document.querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.f;
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c===b)); render(); });
+
+const extra = D.served_but_not_in_docs.map(x=>`<code>${x}</code>`).join(', ') || 'none';
+const miss = notServed.map(r=>`<code>${r.model_id}</code>`).join(', ') || 'none';
+$('cards').innerHTML = `
+ <div class="card"><h3>1. Which models my account can actually call</h3><p>The page lists ${rows.length} models. Groq's own /models API returned a different set for my key.
+ On the page but not served to me: ${miss}. Served to me but not on the page: ${extra}.
+ The page cannot say whether that is plan gating, rollout lag or a stale page.</p></div>
+ <div class="card"><h3>2. Whether these prices are what I will be billed, and how fresh they are</h3><p>The page shows list prices only and no last-updated date, so I know only the day I read it.
+ It does not show how reasoning tokens (gpt-oss spends them), discounts, service tiers or batch pricing are billed.
+ Only my billing and usage dashboard can confirm actual cost.</p></div>`;
+render();
+</script></body></html>

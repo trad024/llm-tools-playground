@@ -1,0 +1,190 @@
+{
+ "source_url": "https://console.groq.com/docs/models",
+ "date_read": "2026-12-07",
+ "page_sha256": "8de327831cae",
+ "models": [
+  {
+   "model_id": "llama-3.1-8b-instant",
+   "status": "production",
+   "price": "contact sales",
+   "rate_limit": null,
+   "context": "131,072",
+   "max_completion": "131,072",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": false
+  },
+  {
+   "model_id": "llama-3.3-70b-versatile",
+   "status": "production",
+   "price": "contact sales",
+   "rate_limit": null,
+   "context": "131,072",
+   "max_completion": "32,768",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": false
+  },
+  {
+   "model_id": "openai/gpt-oss-120b",
+   "status": "production",
+   "price": {
+    "input_per_1M_usd": 0.33,
+    "output_per_1M_usd": 0.71
+   },
+   "rate_limit": "250K TPM 1K RPM",
+   "context": "131,072",
+   "max_completion": "65,536",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "openai/gpt-oss-20b",
+   "status": "production",
+   "price": {
+    "input_per_1M_usd": 0.17,
+    "output_per_1M_usd": 0.36
+   },
+   "rate_limit": "250K TPM 1K RPM",
+   "context": "131,072",
+   "max_completion": "65,536",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "whisper-large-v3",
+   "status": "production",
+   "price": {
+    "usd_per_hour": 0.111
+   },
+   "rate_limit": "200K ASH 300 RPM",
+   "context": "-",
+   "max_completion": "-",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "whisper-large-v3-turbo",
+   "status": "production",
+   "price": {
+    "usd_per_hour": 0.04
+   },
+   "rate_limit": "400K ASH 400 RPM",
+   "context": "-",
+   "max_completion": "-",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "canopylabs/orpheus-arabic-saudi",
+   "status": "preview",
+   "price": {
+    "usd_per_1M_characters": 40.0
+   },
+   "rate_limit": "50K TPM 250 RPM",
+   "context": "4,000",
+   "max_completion": "50,000",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "canopylabs/orpheus-v1-english",
+   "status": "preview",
+   "price": {
+    "usd_per_1M_characters": 22.0
+   },
+   "rate_limit": "50K TPM 250 RPM",
+   "context": "4,000",
+   "max_completion": "50,000",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "meta-llama/llama-prompt-guard-2-22m",
+   "status": "preview",
+   "price": {
+    "input_per_1M_usd": 0.03,
+    "output_per_1M_usd": 0.03
+   },
+   "rate_limit": "30K TPM 100 RPM",
+   "context": "512",
+   "max_completion": "512",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "meta-llama/llama-prompt-guard-2-86m",
+   "status": "preview",
+   "price": {
+    "input_per_1M_usd": 0.04,
+    "output_per_1M_usd": 0.04
+   },
+   "rate_limit": "30K TPM 100 RPM",
+   "context": "512",
+   "max_completion": "512",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "meta-models/muse-spark-open",
+   "status": "preview",
+   "price": "contact sales",
+   "rate_limit": null,
+   "context": "131,072",
+   "max_completion": "131,072",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": false
+  },
+  {
+   "model_id": "minimaxai/minimax-m2.7",
+   "status": "preview",
+   "price": "contact sales",
+   "rate_limit": null,
+   "context": "196,608",
+   "max_completion": "131,072",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": false
+  },
+  {
+   "model_id": "openai/gpt-oss-safeguard-20b",
+   "status": "preview",
+   "price": {
+    "input_per_1M_usd": 0.17,
+    "output_per_1M_usd": 0.36
+   },
+   "rate_limit": "150K TPM 1K RPM",
+   "context": "131,072",
+   "max_completion": "65,536",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  },
+  {
+   "model_id": "qwen/qwen3.8-27b",
+   "status": "preview",
+   "price": {
+    "input_per_1M_usd": 0.8,
+    "output_per_1M_usd": 4.0
+   },
+   "rate_limit": "250K TPM 1K RPM",
+   "context": "131,072",
+   "max_completion": "16,384",
+   "date_read": "2026-12-07",
+   "source_url": "https://console.groq.com/docs/models",
+   "served_to_my_account": true
+  }
+ ],
+ "served_but_not_in_docs": [
+  "allam-2-7b"
+ ]
+}
