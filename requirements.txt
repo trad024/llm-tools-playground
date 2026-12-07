@@ -5,3 +5,5 @@ langchain
 langchain-groq
 langchain-ollama
 langgraph
+pydantic>=2
+mcp<2
