@@ -1,4 +1,3 @@
-"""MCP server (stdio) exposing one local tool: validate a meeting-extraction JSON against the Stage 5 schema."""
 import sys
 from pathlib import Path
 

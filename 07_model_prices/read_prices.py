@@ -12,6 +12,7 @@ import urllib.request
 from pathlib import Path
 
 from dotenv import load_dotenv
+from lmnr import Laminar, observe
 
 HERE = Path(__file__).resolve().parent
 URL = "https://console.groq.com/docs/models"
@@ -29,6 +30,7 @@ def page_text(raw: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw)))
 
 
+@observe(name="read_prices", tags=["model-prices"])  # the returned snapshot is stored as the span output
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     raw = urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "ignore")
@@ -47,7 +49,6 @@ def main():
                          "context": d["ctx"], "max_completion": d["maxc"], "date_read": read_on, "source_url": URL})
     assert rows, "no rows parsed: page layout changed"
     # Cross-check with the provider's own API: which of these models does my account actually get?
-    load_dotenv(HERE.parent / ".env")
     api = set()
     try:
         req = urllib.request.Request("https://api.groq.com/openai/v1/models", headers={
@@ -63,7 +64,16 @@ def main():
     html_out = (HERE / "template.html").read_text(encoding="utf-8").replace("__DATA__", json.dumps(snap))
     (HERE / "index.html").write_text(html_out, encoding="utf-8")
     print(f"{len(rows)} models -> prices.json, index.html (API check: {len(api)} served)")
+    return snap
 
 
 if __name__ == "__main__":
+    load_dotenv(HERE.parent / ".env")
+    if os.getenv("LMNR_PROJECT_API_KEY"):
+        Laminar.initialize(
+            project_api_key=os.environ["LMNR_PROJECT_API_KEY"],
+            base_url=os.getenv("LMNR_BASE_URL", "http://localhost"),
+            http_port=int(os.getenv("LMNR_HTTP_PORT", "8000")),
+            grpc_port=int(os.getenv("LMNR_GRPC_PORT", "8001")))
     main()
+    Laminar.flush()

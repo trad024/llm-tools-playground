@@ -11,7 +11,6 @@ from mcp.client.stdio import stdio_client
 
 HERE = Path(__file__).resolve().parent
 load_dotenv(HERE.parent / ".env")
-
 PROVIDER, MODEL = "groq", "openai/gpt-oss-20b"  # small local models (e.g. "ollama", "llama3.2:3b") fumble nested-JSON tool args
 GOOD = '{"action_items":[{"task":"Draft wireframes","owner":"Sarah","deadline":"Friday","status":"committed"}],"decisions":[],"open_questions":[]}'
 BAD = '{"action_items":[{"task":"Draft wireframes","owner":null,"deadline":"Friday","status":"committed"}],"decisions":[],"open_questions":[]}'

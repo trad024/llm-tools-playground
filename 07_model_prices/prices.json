@@ -1,6 +1,6 @@
 {
  "source_url": "https://console.groq.com/docs/models",
- "date_read": "2026-12-07",
+ "date_read": "2026-12-08",
  "page_sha256": "8de327831cae",
  "models": [
   {
@@ -10,7 +10,7 @@
    "rate_limit": null,
    "context": "131,072",
    "max_completion": "131,072",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": false
   },
@@ -21,7 +21,7 @@
    "rate_limit": null,
    "context": "131,072",
    "max_completion": "32,768",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": false
   },
@@ -35,7 +35,7 @@
    "rate_limit": "250K TPM 1K RPM",
    "context": "131,072",
    "max_completion": "65,536",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -49,7 +49,7 @@
    "rate_limit": "250K TPM 1K RPM",
    "context": "131,072",
    "max_completion": "65,536",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -62,7 +62,7 @@
    "rate_limit": "200K ASH 300 RPM",
    "context": "-",
    "max_completion": "-",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -75,7 +75,7 @@
    "rate_limit": "400K ASH 400 RPM",
    "context": "-",
    "max_completion": "-",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -88,7 +88,7 @@
    "rate_limit": "50K TPM 250 RPM",
    "context": "4,000",
    "max_completion": "50,000",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -101,7 +101,7 @@
    "rate_limit": "50K TPM 250 RPM",
    "context": "4,000",
    "max_completion": "50,000",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -115,7 +115,7 @@
    "rate_limit": "30K TPM 100 RPM",
    "context": "512",
    "max_completion": "512",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -129,7 +129,7 @@
    "rate_limit": "30K TPM 100 RPM",
    "context": "512",
    "max_completion": "512",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -140,7 +140,7 @@
    "rate_limit": null,
    "context": "131,072",
    "max_completion": "131,072",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": false
   },
@@ -151,7 +151,7 @@
    "rate_limit": null,
    "context": "196,608",
    "max_completion": "131,072",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": false
   },
@@ -165,7 +165,7 @@
    "rate_limit": "150K TPM 1K RPM",
    "context": "131,072",
    "max_completion": "65,536",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   },
@@ -179,7 +179,7 @@
    "rate_limit": "250K TPM 1K RPM",
    "context": "131,072",
    "max_completion": "16,384",
-   "date_read": "2026-12-07",
+   "date_read": "2026-12-08",
    "source_url": "https://console.groq.com/docs/models",
    "served_to_my_account": true
   }
