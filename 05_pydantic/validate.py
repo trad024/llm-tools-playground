@@ -1,7 +1,3 @@
-"""Validate Stage 3 extraction outputs against the Meeting schema.
-Valid records -> out/valid.jsonl ; invalid records are rejected and logged -> out/rejected.log + out/rejected.jsonl
-Usage: python 05_pydantic/validate.py [results_dir]
-"""
 import json
 import logging
 import sys

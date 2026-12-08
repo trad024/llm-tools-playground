@@ -1,8 +1,3 @@
-"""LangGraph: draft -> review -(too long)-> draft (loop) ; review -(ok)-> approve (human) -> END.
-
-State is shared by all nodes. Every state transition is logged (console + transitions.log).
-Run:  python 04_langgraph/main.py [--auto yes|no]   (--auto skips the prompt, for tests)
-"""
 import argparse
 import logging
 import os

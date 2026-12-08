@@ -1,6 +1,3 @@
-"""MCP client: launch server.py, discover its tools, let a model call one.
-Run: python 06_mcp/client.py
-"""
 import asyncio
 import os
 import sys

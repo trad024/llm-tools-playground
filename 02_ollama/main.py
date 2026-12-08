@@ -1,4 +1,3 @@
-"""Ollama (local 3B model) vs Groq on five prompts: tokens/sec + answers side by side."""
 import json
 import os
 import sys
